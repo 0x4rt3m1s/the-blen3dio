@@ -1,12 +1,10 @@
 # blender-projects
 
-# Animations
+# Blue_Valentine
 https://github.com/user-attachments/assets/a47aecad-a2d0-4ddb-8ee7-70cbab87fc2c
 
-# Animations
+# Valorant_TV_bear
 https://github.com/user-attachments/assets/8a7ad991-be78-4f8b-a7ff-fc76702659c4
 
-
-<video controls width="500">
-  <source src="https://github.com/user-attachments/assets/8a7ad991-be78-4f8b-a7ff-fc76702659c4" type="video/mp4">
-</video>
+# Valentine_Rain
+https://github.com/user-attachments/assets/74bb4770-bef6-4be6-a59f-25b0744f824b
