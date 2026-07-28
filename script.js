@@ -33,7 +33,7 @@
   const workTitle = document.getElementById('workTitle');
   const workCount = document.getElementById('workCount');
   const tabs = document.querySelectorAll('.tab[data-cat]');
-  const catNames = { fan:'Fan Works', original:'Originals' };
+  const catNames = { fan:'Fan Art', original:'Originals' };
 
   function render(cat){
     grid.innerHTML = '';
