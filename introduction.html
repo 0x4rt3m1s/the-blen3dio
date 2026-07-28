@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Works — The Blendio</title>
+<meta name="description" content="Every fan render and original 3D piece, with notes on each.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav" id="siteNav">
+    <div class="brand"><span class="mark"></span><span>The Blendio</span></div>
+    <nav class="tabs">
+      <a href="index.html#work" class="tab">Fan Works</a>
+      <a href="index.html#work" class="tab">Originals</a>
+      <a href="introduction.html" class="tab tab-link active">All Works</a>
+    </nav>
+  </header>
+
+  <section class="archive-head">
+    <p class="eyebrow">Blender · 3D · Archive</p>
+    <h1>Every piece,<br><em>in order.</em></h1>
+    <p class="sub">The full collection — fan works and originals together, each with a short note on how it came together.</p>
+    <span class="work-count" id="archiveCount">— 00 pieces</span>
+  </section>
+
+  <section class="archive-list" id="archiveList"></section>
+
+  <footer>
+    <div class="f-left">© <span id="year"></span> The Blendio — built with Blender.</div>
+    <div class="f-right"><a href="mailto:hello@example.com"></a></div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose">×</button>
+    <div>
+      <div class="lb-media" id="lbMedia"></div>
+      <div class="lb-caption" id="lbCaption"></div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
