@@ -1,24 +1,38 @@
   const items = [
-    { cat:'fan',      type:'video', title:'Untitled 01', size:'tall',   src:'animations/drop_practice.mp4' },
-    { cat:'fan',      type:'video', title:'Untitled 03', size:'square', src:'animations/food_panda_practice.mp4' },
-    { cat:'fan',      type:'video', title:'Untitled 04', size:'wide', src:'animations/supermario_blocks.mp4' },
-    { cat:'fan',      type:'video', title:'Untitled 05', size:'wide',   src:'animations/flon_station.mp4' },
-    { cat:'fan',      type:'video', title:'Untitled 06', size:'square', src:'animations/happy_new_year.mp4' },
-    { cat:'fan',      type:'video', title:'Untitled 07', size:'wide',   src:'animations/mosh_bounce.mp4' },
-    { cat:'fan',      type:'video', title:'Untitled 08', size:'wide', src:'animations/Valorant_TV_bear.mp4' },
-    { cat:'original', type:'video', title:'Untitled 01', size:'wide',   src:'animations/Blue_Valentine.mp4' },
-    { cat:'original', type:'video', title:'The TV', size:'square',   src:'animations/the_TV.mp4' },
-    { cat:'original', type:'image', title:'The Big Mouth', size:'tall',   src:'renders/big_mouth.jpeg' },
-    { cat:'original', type:'video', title:'Untitled 03', size:'square', src:'animations/the_valentine_rain.mp4' },
-    { cat:'original', type:'video', title:'Untitled 02', size:'wide', src:'animations/faces_drop.mp4' },
-    { cat:'original', type:'video', title:'The FIFA 2026', size:'wide', src:'animations/the_FIFA_Finale.mp4' },
-    { cat:'original', type:'image', title:'The Cozy Room', size:'square', src:'renders/cozy_room.jpeg' },
+    { cat:'fan',      type:'video', title:'The Dropping Kurby', size:'tall',   src:'animations/drop_practice.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'fan',      type:'video', title:'The Foodpanda', size:'square', src:'animations/food_panda_practice.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'fan',      type:'video', title:'The Supermario blocks', size:'wide', src:'animations/supermario_blocks.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'fan',      type:'video', title:'The Lausanne-Flon station', size:'wide',   src:'animations/flon_station.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'fan',      type:'video', title:'Happy New Year - Hello Kitty ver.', size:'square', src:'animations/happy_new_year.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'fan',      type:'video', title:'The Mosh Bounce', size:'wide',   src:'animations/mosh_bounce.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'fan',      type:'video', title:'The Valorant Bear TV', size:'wide', src:'animations/Valorant_TV_bear.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'original', type:'video', title:'The Blue Valentine', size:'wide',   src:'animations/Blue_Valentine.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'original', type:'video', title:'The TV', size:'square',   src:'animations/the_TV.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'original', type:'image', title:'The Big Mouth', size:'tall',   src:'renders/big_mouth.jpeg',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'original', type:'video', title:'The Valentine Rain', size:'square', src:'animations/the_valentine_rain.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'original', type:'video', title:'The Drop on Face', size:'wide', src:'animations/faces_drop.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'original', type:'video', title:'The FIFA WORLD CUP 2026', size:'wide', src:'animations/the_FIFA_Finale.mp4',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
+    { cat:'original', type:'image', title:'The Cozy Room', size:'square', src:'renders/cozy_room.jpeg',
+      date:'YYYY.MM', description:'Add a short description of this piece.' },
   ];
 
   const grid = document.getElementById('grid');
   const workTitle = document.getElementById('workTitle');
   const workCount = document.getElementById('workCount');
-  const tabs = document.querySelectorAll('.tab');
+  const tabs = document.querySelectorAll('.tab[data-cat]');
   const catNames = { fan:'Fan Works', original:'Originals' };
 
   function render(cat){
@@ -83,35 +97,38 @@
     });
   });
 
-  render('fan');
+  if(grid){ render('fan'); }
 
   const nav = document.getElementById('siteNav');
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 40);
   });
 
-  const cubeStage = document.getElementById('cubeStage');
-  const coordX = document.querySelector('#coordReadout span:nth-child(1) b');
-  const coordY = document.querySelector('#coordReadout span:nth-child(2) b');
-  const coordZ = document.querySelector('#coordReadout span:nth-child(3) b');
-  let rotZ = 0;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroEl = document.querySelector('.hero');
+  if(heroEl){
+    const cubeStage = document.getElementById('cubeStage');
+    const coordX = document.querySelector('#coordReadout span:nth-child(1) b');
+    const coordY = document.querySelector('#coordReadout span:nth-child(2) b');
+    const coordZ = document.querySelector('#coordReadout span:nth-child(3) b');
+    let rotZ = 0;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelector('.hero').addEventListener('mousemove', (e) => {
-    const { innerWidth:w, innerHeight:h } = window;
-    const nx = (e.clientX / w - 0.5);
-    const ny = (e.clientY / h - 0.5);
-    if(!reduceMotion){
-      cubeStage.style.transform = 'translateY(-50%) rotateY(' + (nx*22) + 'deg) rotateX(' + (-ny*22) + 'deg)';
-    }
-    coordX.textContent = (nx*38).toFixed(1);
-    coordY.textContent = (ny*-38).toFixed(1);
-  });
+    heroEl.addEventListener('mousemove', (e) => {
+      const { innerWidth:w, innerHeight:h } = window;
+      const nx = (e.clientX / w - 0.5);
+      const ny = (e.clientY / h - 0.5);
+      if(!reduceMotion){
+        cubeStage.style.transform = 'translateY(-50%) rotateY(' + (nx*22) + 'deg) rotateX(' + (-ny*22) + 'deg)';
+      }
+      coordX.textContent = (nx*38).toFixed(1);
+      coordY.textContent = (ny*-38).toFixed(1);
+    });
 
-  setInterval(() => {
-    rotZ = (rotZ + 1.2) % 360;
-    coordZ.textContent = rotZ.toFixed(1);
-  }, 90);
+    setInterval(() => {
+      rotZ = (rotZ + 1.2) % 360;
+      coordZ.textContent = rotZ.toFixed(1);
+    }, 90);
+  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -145,3 +162,60 @@
   lbClose.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeLightbox(); });
+
+  /* -------------------------------------------------------
+     Introduction page (All Works)
+     Only runs on pages that have an #archiveList element
+     (i.e. archive.html) — everything above this line is
+     untouched from the original single-file script.
+     ------------------------------------------------------- */
+  const archiveList = document.getElementById('archiveList');
+  const archiveCount = document.getElementById('archiveCount');
+
+  if(archiveList){
+    archiveCount.textContent = '— ' + String(items.length).padStart(2, '0') + ' pieces';
+
+    items.forEach((item, i) => {
+      const row = document.createElement('article');
+      row.className = 'row';
+
+      const mediaWrap = document.createElement('div');
+      mediaWrap.className = 'row-media';
+
+      let mediaEl;
+      if(item.type === 'video'){
+        mediaEl = document.createElement('video');
+        mediaEl.src = item.src;
+        mediaEl.muted = true; mediaEl.loop = true; mediaEl.playsInline = true; mediaEl.autoplay = true;
+      } else {
+        mediaEl = document.createElement('img');
+        mediaEl.src = item.src;
+        mediaEl.loading = 'lazy';
+        mediaEl.alt = item.title;
+      }
+
+      mediaEl.addEventListener('error', () => {
+        mediaWrap.innerHTML = '';
+        const ph = document.createElement('div');
+        ph.className = 'placeholder';
+        ph.innerHTML = '<span class="ph-title">' + (item.type === 'video' ? 'Add video' : 'Add image') + '</span><span class="ph-label">' + item.src + '</span>';
+        mediaWrap.appendChild(ph);
+      });
+
+      mediaWrap.appendChild(mediaEl);
+      mediaWrap.addEventListener('click', () => openLightbox(item));
+
+      const info = document.createElement('div');
+      info.className = 'row-info';
+      info.innerHTML =
+        '<span class="row-index">' + String(i + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0') + '</span>' +
+        '<span class="tag">' + catNames[item.cat] + ' · ' + (item.type === 'video' ? 'Reel' : 'Still') + '</span>' +
+        '<h2>' + item.title + '</h2>' +
+        '<span class="row-date">' + item.date + '</span>' +
+        '<p class="row-desc">' + item.description + '</p>';
+
+      row.appendChild(mediaWrap);
+      row.appendChild(info);
+      archiveList.appendChild(row);
+    });
+  }
