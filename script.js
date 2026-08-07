@@ -165,12 +165,7 @@
   lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeLightbox(); });
 
-  /* -------------------------------------------------------
-     Introduction page (All Works)
-     Only runs on pages that have an #archiveList element
-     (i.e. archive.html) — everything above this line is
-     untouched from the original single-file script.
-     ------------------------------------------------------- */
+
   const archiveList = document.getElementById('archiveList');
   const archiveCount = document.getElementById('archiveCount');
 
