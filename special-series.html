@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Series — Untitled Studio</title>
+<meta name="description" content="Special series and multi-part projects, browsed as sliders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav" id="siteNav">
+    <div class="brand"><span class="mark"></span><span>Your Name</span></div>
+    <nav class="tabs">
+      <a href="index.html#work" class="tab">Originals</a>
+      <a href="index.html#work" class="tab">Fan Works</a>
+      <a href="introduction.html" class="tab tab-link">All Works</a>
+      <a href="special-series.html" class="tab tab-link active">Special Series</a>
+    </nav>
+  </header>
+
+  <section class="page-head">
+    <p class="eyebrow">Blender · 3D · Special Series</p>
+    <h1>Multi-part work,<br><em>one series at a time.</em></h1>
+    <p class="sub">Pieces that belong together — each series gets its own row. Drag, scroll, or use the arrows to browse.</p>
+  </section>
+
+  <section class="series-list" id="seriesList"></section>
+
+  <footer>
+    <div class="f-left">© <span id="year"></span> Your Name — built with Blender.</div>
+    <div class="f-right"><a href="mailto:hello@example.com">hello@example.com</a></div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose">×</button>
+    <div>
+      <div class="lb-media" id="lbMedia"></div>
+      <div class="lb-caption" id="lbCaption"></div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -216,3 +216,118 @@
       archiveList.appendChild(row);
     });
   }
+
+
+  const seriesData = [
+  {
+    name: 'The Taipei City Series',
+    description: 'This series focuses on the Taipei City.',
+    items: [
+      { title:'The Taipei City Series — Transformer Box', type:'video', src:'animations/transformer_box.mp4', date:'11.08.2026', description:'Add a short description of this piece.' },
+      { title:'The Taipei City Series — Traffic Light', type:'video', src:'animations/traffic_light.mp4', date:'13.08.2026', description:'Add a short description of this piece.' },
+      // { title:'Taipei City Series — 03', type:'image', src:'renders/series_a_03.jpeg',   date:'YYYY.MM', description:'Add a short description of this piece.' },
+      // { title:'Taipei City Series — 04', type:'video', src:'animations/series_a_04.mp4', date:'YYYY.MM', description:'Add a short description of this piece.' },
+    ],
+  },
+  // {
+  //   name: 'Series B',
+  //   description: 'Add a short description of what ties this series together.',
+  //   items: [
+  //     { title:'Series B — 01', type:'image', src:'renders/series_b_01.jpeg',   date:'YYYY.MM', description:'Add a short description of this piece.' },
+  //     { title:'Series B — 02', type:'video', src:'animations/series_b_02.mp4', date:'YYYY.MM', description:'Add a short description of this piece.' },
+  //     { title:'Series B — 03', type:'video', src:'animations/series_b_03.mp4', date:'YYYY.MM', description:'Add a short description of this piece.' },
+  //   ],
+  // },
+];
+
+const seriesListEl = document.getElementById('seriesList');
+
+if(seriesListEl){
+  seriesData.forEach(series => {
+    series.items.forEach(item => { item.seriesName = series.name; });
+
+    const block = document.createElement('div');
+    block.className = 'series-block';
+
+    const head = document.createElement('div');
+    head.className = 'series-head';
+    head.innerHTML =
+      '<h2>' + series.name + '</h2>' +
+      '<p>' + series.description + '</p>';
+    block.appendChild(head);
+
+    const sliderWrap = document.createElement('div');
+    sliderWrap.className = 'slider';
+
+    const track = document.createElement('div');
+    track.className = 'slider-track';
+
+    series.items.forEach(item => {
+      const slide = document.createElement('div');
+      slide.className = 'slide';
+
+      const mediaWrap = document.createElement('div');
+      mediaWrap.className = 'media-wrap';
+
+      let mediaEl;
+      if(item.type === 'video'){
+        mediaEl = document.createElement('video');
+        mediaEl.src = item.src;
+        mediaEl.muted = true; mediaEl.loop = true; mediaEl.playsInline = true; mediaEl.autoplay = true;
+      } else {
+        mediaEl = document.createElement('img');
+        mediaEl.src = item.src;
+        mediaEl.loading = 'lazy';
+        mediaEl.alt = item.title;
+      }
+
+      mediaEl.addEventListener('error', () => {
+        mediaWrap.innerHTML = '';
+        const ph = document.createElement('div');
+        ph.className = 'placeholder';
+        ph.innerHTML = '<span class="ph-title">' + (item.type === 'video' ? 'Add video' : 'Add image') + '</span><span class="ph-label">' + item.src + '</span>';
+        mediaWrap.appendChild(ph);
+      });
+
+      mediaWrap.appendChild(mediaEl);
+
+      const badge = document.createElement('span');
+      badge.className = 'kind-badge';
+      badge.textContent = item.type === 'video' ? 'Reel' : 'Still';
+
+      const overlay = document.createElement('div');
+      overlay.className = 'overlay';
+      overlay.innerHTML = '<div class="meta"><span class="tag">' + series.name + '</span><h3>' + item.title + '</h3></div>';
+
+      slide.appendChild(mediaWrap);
+      slide.appendChild(badge);
+      slide.appendChild(overlay);
+      slide.addEventListener('click', () => openLightbox(item));
+      track.appendChild(slide);
+    });
+
+    sliderWrap.appendChild(track);
+
+    const prevBtn = document.createElement('button');
+    prevBtn.className = 'slider-arrow prev';
+    prevBtn.setAttribute('aria-label', 'Scroll left');
+    prevBtn.innerHTML = '‹';
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'slider-arrow next';
+    nextBtn.setAttribute('aria-label', 'Scroll right');
+    nextBtn.innerHTML = '›';
+
+    function scrollByOne(dir){
+      const slideEl = track.querySelector('.slide');
+      const step = slideEl ? slideEl.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
+      track.scrollBy({ left: dir * step, behavior:'smooth' });
+    }
+    prevBtn.addEventListener('click', () => scrollByOne(-1));
+    nextBtn.addEventListener('click', () => scrollByOne(1));
+
+    sliderWrap.appendChild(prevBtn);
+    sliderWrap.appendChild(nextBtn);
+    block.appendChild(sliderWrap);
+    seriesListEl.appendChild(block);
+  });
+}
