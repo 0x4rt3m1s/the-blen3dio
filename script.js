@@ -99,14 +99,16 @@
     });
   });
 
-  if(grid){ render('fan'); }
+  /* pages with a hero (the homepage) default to Originals;
+     standalone gallery pages like fan-art.html default to Fan Art */
+  const heroEl = document.querySelector('.hero');
+  if(grid){ render(heroEl ? 'original' : 'fan'); }
 
   const nav = document.getElementById('siteNav');
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 40);
   });
 
-  const heroEl = document.querySelector('.hero');
   if(heroEl){
     const cubeStage = document.getElementById('cubeStage');
     const coordX = document.querySelector('#coordReadout span:nth-child(1) b');
@@ -154,7 +156,7 @@
       lbMedia.innerHTML = '<div class="placeholder" style="position:relative;width:480px;height:320px;"><span class="ph-title">' + (item.type==='video' ? 'Add video' : 'Add image') + '</span><span class="ph-label">' + item.src + '</span></div>';
     });
     lbMedia.appendChild(el);
-    lbCaption.textContent = catNames[item.cat] + ' — ' + item.title;
+    lbCaption.textContent = (catNames[item.cat] || item.seriesName || '') + ' — ' + item.title;
     lightbox.classList.add('open');
   }
   function closeLightbox(){
