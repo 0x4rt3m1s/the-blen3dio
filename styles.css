@@ -203,6 +203,7 @@
      GALLERY
      ------------------------------------------------------- */
   .work{ padding:120px clamp(20px,5vw,56px) 60px; position:relative; }
+  .page-head + .work{ padding-top:20px; }
   .work-head{
     display:flex; align-items:baseline; justify-content:space-between;
     border-bottom:1px solid var(--line-soft);

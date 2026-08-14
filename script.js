@@ -37,6 +37,12 @@
   const tabs = document.querySelectorAll('.tab[data-cat]');
   const catNames = { fan:'Fan Art', original:'Originals' };
 
+  /* Pages inside /website-files/ are one folder deeper than the media
+     folders (animations/, renders/), which live at the site root next to
+     index.html. This prefixes every item.src so paths resolve correctly
+     no matter which page is loading them. */
+  const mediaBase = window.location.pathname.includes('/website-files/') ? '../' : '';
+
   function render(cat){
     grid.innerHTML = '';
     const list = items.filter(i => i.cat === cat);
@@ -53,11 +59,11 @@
       let mediaEl;
       if(item.type === 'video'){
         mediaEl = document.createElement('video');
-        mediaEl.src = item.src;
+        mediaEl.src = mediaBase + item.src;
         mediaEl.muted = true; mediaEl.loop = true; mediaEl.playsInline = true; mediaEl.autoplay = true;
       } else {
         mediaEl = document.createElement('img');
-        mediaEl.src = item.src;
+        mediaEl.src = mediaBase + item.src;
         mediaEl.loading = 'lazy';
         mediaEl.alt = item.title;
       }
@@ -147,10 +153,10 @@
     let el;
     if(item.type === 'video'){
       el = document.createElement('video');
-      el.src = item.src; el.controls = true; el.autoplay = true; el.loop = true;
+      el.src = mediaBase + item.src; el.controls = true; el.autoplay = true; el.loop = true;
     } else {
       el = document.createElement('img');
-      el.src = item.src; el.alt = item.title;
+      el.src = mediaBase + item.src; el.alt = item.title;
     }
     el.addEventListener('error', () => {
       lbMedia.innerHTML = '<div class="placeholder" style="position:relative;width:480px;height:320px;"><span class="ph-title">' + (item.type==='video' ? 'Add video' : 'Add image') + '</span><span class="ph-label">' + item.src + '</span></div>';
@@ -184,11 +190,11 @@
       let mediaEl;
       if(item.type === 'video'){
         mediaEl = document.createElement('video');
-        mediaEl.src = item.src;
+        mediaEl.src = mediaBase + item.src;
         mediaEl.muted = true; mediaEl.loop = true; mediaEl.playsInline = true; mediaEl.autoplay = true;
       } else {
         mediaEl = document.createElement('img');
-        mediaEl.src = item.src;
+        mediaEl.src = mediaBase + item.src;
         mediaEl.loading = 'lazy';
         mediaEl.alt = item.title;
       }
@@ -274,11 +280,11 @@ if(seriesListEl){
       let mediaEl;
       if(item.type === 'video'){
         mediaEl = document.createElement('video');
-        mediaEl.src = item.src;
+        mediaEl.src = mediaBase + item.src;
         mediaEl.muted = true; mediaEl.loop = true; mediaEl.playsInline = true; mediaEl.autoplay = true;
       } else {
         mediaEl = document.createElement('img');
-        mediaEl.src = item.src;
+        mediaEl.src = mediaBase + item.src;
         mediaEl.loading = 'lazy';
         mediaEl.alt = item.title;
       }

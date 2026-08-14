@@ -3,38 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fan Art — The Blendio</title>
-<meta name="description" content="Fan art and character studies made in Blender.">
+<title>All Works — The Blendio</title>
+<meta name="description" content="Every fan render and original 3D piece, with notes on each.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 
   <header class="nav" id="siteNav">
-    <div class="brand"><span class="mark"></span><a href="index.html#work"><span>The Blendio</span></a></div>
+    <div class="brand"><span class="mark"></span><a href="../index.html#work"><span>The Blendio</span></a></div>
     <nav class="tabs">
-      <a href="index.html#work" class="tab">Originals</a>
-      <a href="fan-art.html" class="tab tab-link active">Fan Art</a>
-      <a href="introduction.html" class="tab tab-link">All Works</a>
+      <a href="../index.html#work" class="tab">Originals</a>
+      <a href="fan-art.html#work" class="tab tab-link">Fan Art</a>
+      <a href="all-works.html" class="tab tab-link active">All Works</a>
       <a href="special-series.html" class="tab tab-link">Special Series</a>
     </nav>
   </header>
 
   <section class="page-head">
-    <p class="eyebrow">Blender · 3D · Fan Art</p>
-    <h1>Characters I didn't design,<br><em>rebuilt anyway.</em></h1>
-    <p class="sub">Studies and tributes to characters and worlds I love — modeled, lit and rendered in Blender for practice.</p>
+    <p class="eyebrow">Blender · 3D · Archive</p>
+    <h1>Every piece,<br><em>in order.</em></h1>
+    <p class="sub">The full collection — Originals and Fan Art together, each with a short note on how it came together.</p>
+    <span class="work-count" id="archiveCount">— 00 pieces</span>
   </section>
 
-  <section class="work" id="work">
-    <div class="work-head">
-      <h2 id="workTitle">Fan Art</h2>
-      <span class="work-count" id="workCount">— 00 pieces</span>
-    </div>
-    <div class="grid" id="grid"></div>
-  </section>
+  <section class="archive-list" id="archiveList"></section>
 
   <footer>
     <div class="f-left">© <span id="year"></span> The Blendio — built with Blender.</div>
@@ -49,6 +44,6 @@
     </div>
   </div>
 
-<script src="script.js"></script>
+<script src="../script.js"></script>
 </body>
 </html>
