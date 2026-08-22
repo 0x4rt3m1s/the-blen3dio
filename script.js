@@ -29,6 +29,12 @@
       date:'06.2026', description:'This work is inspired by the old-fashioned TV with its combination with e-sports video.' },
     { cat:'original', type:'video', title:'The FIFA WORLD CUP 2026', size:'wide', src:'animations/the_FIFA_Finale.mp4',
       date:'07.2026', description:'This work is inspired by the 2026 FIFA World Cup Final, the animation recreates the celebration of the championship through stylized 3D animation and motion graphics.' },
+    { cat:'original', type:'video', title: 'The Taipei City Series — Transformer Box', size:'tall', src:'animations/transformer_box.mp4',
+      date:'11.08.2026', description:'Add a short description of this piece.' },
+    { cat:'original', type:'video', title: 'The Taipei City Series — Traffic Light', size:'square', src:'animations/traffic_light.mp4',
+      date:'13.08.2026', description:'Add a short description of this piece.' },
+    { cat:'original', type:'video', title: 'The Taipei City Series — Sky Lantern', size:'square', src:'animations/tian_dong.mp4',
+      date:'22.08.2026', description:'Add a short description of this piece.' },
   ];
 
   const grid = document.getElementById('grid');
@@ -233,7 +239,7 @@
     items: [
       { title:'The Taipei City Series — Transformer Box', type:'video', src:'animations/transformer_box.mp4', date:'11.08.2026', description:'Add a short description of this piece.' },
       { title:'The Taipei City Series — Traffic Light', type:'video', src:'animations/traffic_light.mp4', date:'13.08.2026', description:'Add a short description of this piece.' },
-      // { title:'Taipei City Series — 03', type:'image', src:'renders/series_a_03.jpeg',   date:'YYYY.MM', description:'Add a short description of this piece.' },
+      { title:'The Taipei City Series — Sky Lantern', type:'video', src:'animations/tian_dong.mp4',   date:'22.08.2026', description:'Add a short description of this piece.' },
       // { title:'Taipei City Series — 04', type:'video', src:'animations/series_a_04.mp4', date:'YYYY.MM', description:'Add a short description of this piece.' },
     ],
   },
