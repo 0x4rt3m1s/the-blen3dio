@@ -16,7 +16,7 @@
     { cat:'fan',      type:'video', title:'By the riverbank with Chiikawa', size:'wide', src:'animations/riverbank_with_chiikawa.mp4',
       date:'08.2026', description:'This work is inspired by the famous character from Japan called Chiikawa. The background is the Lac Léman in Veyvey.' },
     { cat:'original', type:'image', title:'The Big Mouth', size:'tall',   src:'renders/big_mouth.jpeg',
-      date:'01.2024', description:'This work is to practice to make 2D art work design by .. convert to 3D object.' },
+      date:'01.2024', description:'This work is to practice to convert 2D art work to 3D object.' },
     { cat:'original', type:'image', title:'The Cozy Room', size:'square', src:'renders/cozy_room.jpeg',
       date:'01.2026', description:'This work is a scene depicting a cozy interior designed to create a warm and relaxing atmosphere. It focuses on environment modeling.' },
     { cat:'original', type:'video', title:'The Drop on Face', size:'wide', src:'animations/faces_drop.mp4',
@@ -29,12 +29,12 @@
       date:'06.2026', description:'This work is inspired by the old-fashioned TV with its combination with e-sports video.' },
     { cat:'original', type:'video', title:'The FIFA WORLD CUP 2026', size:'wide', src:'animations/the_FIFA_Finale.mp4',
       date:'07.2026', description:'This work is inspired by the 2026 FIFA World Cup Final, the animation recreates the celebration of the championship through stylized 3D animation and motion graphics.' },
-    { cat:'original', type:'video', title: 'The Taipei City Series — Transformer Box', size:'tall', src:'animations/transformer_box.mp4',
-      date:'11.08.2026', description:'Add a short description of this piece.' },
+    { cat:'original', type:'video', title: 'The Taipei City Series — Sky Lantern', size:'tall', src:'animations/tian_dong.mp4',
+      date:'22.08.2026', description:'This work is inspired by the traditional sky lantern festival in Pingxi, New Taipei City, where people release sky lanterns into the night sky, carrying their wishes and hopes for the future.' },
+    { cat:'original', type:'video', title: 'The Taipei City Series — Transformer Box', size:'wide', src:'animations/transformer_box.mp4',
+      date:'11.08.2026', description:'This work is inspired by the distinctive transformer boxes found throughout the Taipei city. The work reimagines these overlooked objects through animation, highlighting their colors, forms, and presence in everyday life.' },
     { cat:'original', type:'video', title: 'The Taipei City Series — Traffic Light', size:'square', src:'animations/traffic_light.mp4',
-      date:'13.08.2026', description:'Add a short description of this piece.' },
-    { cat:'original', type:'video', title: 'The Taipei City Series — Sky Lantern', size:'square', src:'animations/tian_dong.mp4',
-      date:'22.08.2026', description:'Add a short description of this piece.' },
+      date:'13.08.2026', description:'This work is inspired by the traditional event in Pingshi, Taipei City, where people release the sky lantern' },
   ];
 
   const grid = document.getElementById('grid');
