@@ -34,7 +34,7 @@
     { cat:'original', type:'video', title: 'The Taipei City Series — Transformer Box', size:'wide', src:'animations/transformer_box.mp4',
       date:'11.08.2026', description:'This work is inspired by the distinctive transformer boxes found throughout the Taipei city. The work reimagines these overlooked objects through animation, highlighting their colors, forms, and presence in everyday life.' },
     { cat:'original', type:'video', title: 'The Taipei City Series — Traffic Light', size:'square', src:'animations/traffic_light.mp4',
-      date:'13.08.2026', description:'This work is inspired by the traditional event in Pingshi, Taipei City, where people release the sky lantern' },
+      date:'13.08.2026', description:'This work is inspired by the traffic lights in Taipei City.' },
   ];
 
   const grid = document.getElementById('grid');
