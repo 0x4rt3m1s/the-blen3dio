@@ -5,7 +5,7 @@
 A running collection of 3D fan art works and original works — modeled, lit, and rendered in
 [Blender](https://www.blender.org/).
  
-**[View the live gallery →](https://0x4rt3m1s.github.io/the-blendio/)**
+**[View the live gallery →](https://0x4rt3m1s.github.io/the-blen3dio/)**
  
 ---
  
