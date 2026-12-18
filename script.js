@@ -15,6 +15,8 @@
       date:'06.2026', description:'This work is inspired by the Supermario Question block.' },
     { cat:'fan',      type:'video', title:'By the riverbank with Chiikawa', size:'wide', src:'animations/riverbank_with_chiikawa.mp4',
       date:'08.2026', description:'This work is inspired by the famous character from Japan called Chiikawa. The background is the Lac Léman in Veyvey.' },
+    { cat:'fan',      type:'video', title:'The HARIBO Gummy Bears', size:'wide', src:'animations/Gummy_Bears.mp4',
+      date:'12.2026', description:'This work is inspired by the HARIBO gummy bears from Germany..' },
     { cat:'original', type:'image', title:'The Big Mouth', size:'tall',   src:'renders/big_mouth.jpeg',
       date:'01.2024', description:'This work is to practice to convert 2D art work to 3D object.' },
     { cat:'original', type:'image', title:'The Cozy Room', size:'square', src:'renders/cozy_room.jpeg',
